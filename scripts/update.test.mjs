@@ -4,12 +4,12 @@ import test from "node:test";
 import { update } from "./update.mjs";
 
 const cask = `  version "0.1.9"\n  sha256 "${"0".repeat(64)}"`;
-const author = { login: "atinput-release-publisher[bot]" };
+const author = { id: 353708205, login: "ahamica-release-publisher[bot]" };
 const hash = createHash("sha256").update("installer").digest("hex");
 const asset = {
   name: "Aha_0.1.10_aarch64.dmg",
   browser_download_url:
-    "https://github.com/atinput/aha-releases/releases/download/v0.1.10/Aha_0.1.10_aarch64.dmg",
+    "https://github.com/ahamica/aha-releases/releases/download/v0.1.10/Aha_0.1.10_aarch64.dmg",
   uploader: author,
   state: "uploaded",
   digest: `sha256:${hash}`,
@@ -36,6 +36,8 @@ test("rejects untrusted or incomplete releases before downloading", async () => 
     { draft: true },
     { prerelease: true },
     { author: null },
+    { author: { ...author, id: 1 } },
+    { assets: [{ ...asset, uploader: { ...author, id: 1 } }] },
     { tag_name: "v1.0.0-rc" },
     { assets: [] },
     { assets: [{ ...asset, browser_download_url: "https://example.com" }] },

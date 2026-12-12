@@ -22,7 +22,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/atinput/aha-releases/releases/latest > "$RUNNER_TEMP/release.json"
+          gh api repos/ahamica/aha-releases/releases/latest > "$RUNNER_TEMP/release.json"
           node scripts/update.mjs "$RUNNER_TEMP/release.json"
           ruby -c Casks/aha.rb
       - name: Publish changed cask

@@ -2,13 +2,14 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-const publisher = "atinput-release-publisher[bot]";
-const repository = "atinput/aha-releases";
+// The bot ID stays the same when its owner or display name changes.
+const publisherId = 353708205;
+const repository = "ahamica/aha-releases";
 const versionPattern = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 export async function update(cask, release, download) {
   if (
-    release?.author?.login !== publisher ||
+    release?.author?.id !== publisherId ||
     release.draft !== false ||
     release.prerelease !== false ||
     typeof release.tag_name !== "string" ||
@@ -23,7 +24,7 @@ export async function update(cask, release, download) {
   const url = `https://github.com/${repository}/releases/download/v${version}/${name}`;
   const asset = release.assets.find((item) => item?.name === name);
   if (
-    asset?.uploader?.login !== publisher ||
+    asset?.uploader?.id !== publisherId ||
     asset.browser_download_url !== url ||
     asset.state !== "uploaded" ||
     typeof asset.digest !== "string" ||
