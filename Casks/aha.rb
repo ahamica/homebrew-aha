@@ -1,6 +1,6 @@
 cask "aha" do
-  version "0.1.26"
-  sha256 "e688830dbaefc806557e6cc1642549b0b9fd368d87bcd6062f366b2b33c4b307"
+  version "0.1.27"
+  sha256 "ea7babf0850889230dfb13be9232d86597b264a60725c1093a245c7e4992621a"
 
   url "https://github.com/ahamica/aha-releases/releases/download/v#{version}/Aha_#{version}_aarch64.dmg"
   name "Aha"
